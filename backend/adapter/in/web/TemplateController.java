@@ -1,7 +1,7 @@
 package org.roster.backend.adapter.in.web;
 
 import lombok.RequiredArgsConstructor;
-import org.roster.backend.controller.dto.TemplateDto;
+import org.roster.backend.adapter.in.web.dto.TemplateDto;
 import org.roster.backend.application.service.TemplateService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -1,8 +1,8 @@
 package org.roster.backend.adapter.in.web;
 
 import lombok.RequiredArgsConstructor;
-import org.roster.backend.controller.dto.SchemaDto;
-import org.roster.backend.controller.dto.CalculatedShiftDto;
+import org.roster.backend.adapter.in.web.dto.SchemaDto;
+import org.roster.backend.adapter.in.web.dto.CalculatedShiftDto;
 import org.roster.backend.domain.ScheduleProposal;
 import org.roster.backend.application.service.SchemaService;
 import org.roster.backend.application.service.SolverService;

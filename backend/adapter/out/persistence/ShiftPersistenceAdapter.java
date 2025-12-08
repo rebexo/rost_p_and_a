@@ -10,44 +10,65 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Dieser Adapter implementiert den "Output Port" der Applikation.
- * Er übersetzt die abstrakten Datenbank-Wünsche der Applikation (z.B. "saveShift")
- * in konkrete Aufrufe an die Spring Data JPA Repositories.
+ * Persistence adapter implementation for managing {@link Shift} entities.
+ * <p>
+ * This class serves as the bridge between the domain layer (defined by {@link ShiftPort})
+ * and the infrastructure layer. It routes domain operations to the appropriate
+ * JPA repositories, specifically {@link ShiftRepository} and {@link TemplateShiftRepository}.
+ * <p>
+ * <b>Key Responsibilities:</b>
+ * <ul>
+ * <li>Executing CRUD operations for shifts.</li>
+ * <li>Validating shift usage within templates to prevent data inconsistency.</li>
+ * </ul>
+ * <p>
+ * Note: This class is a Spring-managed {@code @Component} using constructor injection.
+ *
+ * @see ShiftPort
+ * @see ShiftRepository
  */
-@Component // Macht die Klasse als Spring Bean verfügbar, damit sie in den Service injiziert werden kann
-@RequiredArgsConstructor // Lombok generiert den Konstruktor für die final Felder
+@Component
+@RequiredArgsConstructor
 public class ShiftPersistenceAdapter implements ShiftPort {
 
-    // Hier nutzen wir die bestehenden JPA-Repositories als "Werkzeuge"
     private final ShiftRepository shiftRepository;
     private final TemplateShiftRepository templateShiftRepository;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public Shift saveShift(Shift shift) {
-        // Leitet direkt an JPA weiter
-        return shiftRepository.save(shift);
-    }
-
+    public Shift saveShift(Shift shift) { return shiftRepository.save(shift); }
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Shift> findAllShifts() {
         return shiftRepository.findAll();
     }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Optional<Shift> findShiftById(UUID id) {
         return shiftRepository.findById(id);
     }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void deleteShift(Shift shift) {
         shiftRepository.delete(shift);
     }
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * <b>Implementation Note:</b><br>
+     * Delegates to {@link TemplateShiftRepository#existsByShiftId(UUID)}.
+     */
     @Override
     public boolean isShiftUsedInTemplate(UUID shiftId) {
-        // Hier kapseln wir die Logik, die vorher im Service "versteckt" war.
-        // Der Service fragt nun fachlich: "Wird die Schicht benutzt?",
-        // und der Adapter weiß technisch: "Das prüfe ich in der template_shifts Tabelle."
         return templateShiftRepository.existsByShiftId(shiftId);
     }
 }

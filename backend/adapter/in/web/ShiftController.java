@@ -1,7 +1,7 @@
 package org.roster.backend.adapter.in.web;
 
 import lombok.RequiredArgsConstructor;
-import org.roster.backend.controller.dto.ShiftDto;
+import org.roster.backend.adapter.in.web.dto.ShiftDto;
 import org.roster.backend.application.service.ShiftService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

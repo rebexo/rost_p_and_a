@@ -11,7 +11,7 @@ import org.roster.backend.application.port.out.ShiftPort;
 import org.roster.backend.domain.*; // normale Entities
 import org.roster.backend.domain.enums.ProposalStatus;
 import org.roster.backend.solver.domain.*; // Die Solver-Entities
-import org.roster.backend.repository.*; // Repositories
+//import org.roster.backend.repository.*; // Repositories
 import org.roster.backend.solver.domain.Shift;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

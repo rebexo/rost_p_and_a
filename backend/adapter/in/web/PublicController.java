@@ -1,8 +1,8 @@
 package org.roster.backend.adapter.in.web;
 
 import lombok.RequiredArgsConstructor;
-import org.roster.backend.controller.dto.NewAvailabilityEntryDto;
-import org.roster.backend.controller.dto.PublicSchemaDto;
+import org.roster.backend.adapter.in.web.dto.NewAvailabilityEntryDto;
+import org.roster.backend.adapter.in.web.dto.PublicSchemaDto;
 import org.roster.backend.application.service.AvailabilityService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

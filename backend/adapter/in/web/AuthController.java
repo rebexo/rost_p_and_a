@@ -1,8 +1,8 @@
 package org.roster.backend.adapter.in.web;
 
-import org.roster.backend.controller.dto.AuthToken;
-import org.roster.backend.controller.dto.LoginRequest;
-import org.roster.backend.controller.dto.RegisterRequest;
+import org.roster.backend.adapter.in.web.dto.AuthToken;
+import org.roster.backend.adapter.in.web.dto.LoginRequest;
+import org.roster.backend.adapter.in.web.dto.RegisterRequest;
 import org.roster.backend.application.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
